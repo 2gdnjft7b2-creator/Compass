@@ -1,5 +1,5 @@
-const CACHE='study-compass-shell-1.7.0';
-const SHELL=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='study-compass-shell-1.7.4';
+const SHELL=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./social.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.map(x=>new Request(x,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();for(const k of await caches.keys())if(k.startsWith('study-compass-shell-')&&k!==CACHE)await caches.delete(k)})()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.endsWith('/version.json'))return;const scope=new URL(self.registration.scope);if(!u.pathname.startsWith(scope.pathname))return;
